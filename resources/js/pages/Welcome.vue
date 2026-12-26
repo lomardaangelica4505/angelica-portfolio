@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Head } from '@inertiajs/vue3';
+import { Head, useForm } from '@inertiajs/vue3';
 
 interface Project {
     id: number;
@@ -8,6 +8,21 @@ interface Project {
     technologies: string | null;
     image: string | null;
     project_url: string | null;
+}
+
+const contactForm = useForm({
+    name: '',
+    email: '',
+    subject: '',
+    message: '',
+});
+
+function submitContactForm() {
+    contactForm.post('/contact', {
+        onSuccess: () => {
+            contactForm.reset();
+        },
+    });
 }
 
 defineProps<{
@@ -215,61 +230,61 @@ defineProps<{
         </ul>
     </nav>
 
-        <!-- Contact -->
-    	<section id="contact" class="contact">
-        	<h2>Contact Me</h2>
-        	<p>Feel free to send me a message.</p>
+            <!-- Contact -->
+    <section id="contact" class="contact">
+        <h2>Contact Me</h2>
+        <p>Feel free to send me a message.</p>
 
-        	<div v-if="$page.props.flash?.success" class="success-message">
-            		{{ $page.props.flash.success }}
-        	</div>
+        <p v-if="contactForm.recentlySuccessful" class="success-message">
+            Your message has been sent successfully!
+        </p>
 
-        	<form class="contact-form" action="/contact" method="POST">
-            		<input
-    				type="hidden"
-    				name="_token"
-    				:value="document.querySelector('meta[name=csrf-token]')?.getAttribute('content')"
-			>
+        <form class="contact-form" @submit.prevent="submitContactForm">
+            <label for="name">Full Name</label>
+            <input
+                type="text"
+                id="name"
+                v-model="contactForm.name"
+                placeholder="Enter your name"
+                required
+            >
+            <p v-if="contactForm.errors.name">{{ contactForm.errors.name }}</p>
 
-            		<label for="name">Full Name</label>
-            		<input
-                		type="text"
-                		id="name"
-                		name="name"
-                		placeholder="Enter your name"
-                		required
-            		>
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                v-model="contactForm.email"
+                placeholder="Enter your email"
+                required
+            >
+            <p v-if="contactForm.errors.email">{{ contactForm.errors.email }}</p>
 
-            		<label for="email">Email Address</label>
-            		<input
-                		type="email"
-                		id="email"
-                		name="email"
-                		placeholder="Enter your email"
-                		required
-            		>
+            <label for="subject">Subject</label>
+            <input
+                type="text"
+                id="subject"
+                v-model="contactForm.subject"
+                placeholder="Enter the subject"
+                required
+            >
+            <p v-if="contactForm.errors.subject">{{ contactForm.errors.subject }}</p>
 
-            		<label for="subject">Subject</label>
-            		<input
-                		type="text"
-                		id="subject"
-                		name="subject"
-                		placeholder="Enter the subject"
-                		required
-            		>
+            <label for="message">Message</label>
+            <textarea
+                id="message"
+                v-model="contactForm.message"
+                rows="6"
+                placeholder="Write your message"
+                required
+            ></textarea>
+            <p v-if="contactForm.errors.message">{{ contactForm.errors.message }}</p>
 
-            		<label for="message">Message</label>
-            		<textarea
-                		id="message"
-                		name="message"
-                		rows="6"
-                		placeholder="Write your message"
-                		required
-            		></textarea>
-
-            		<button type="submit">Send Message</button>
-        	</form>
-    	</section>
+            <button type="submit" :disabled="contactForm.processing">
+                {{ contactForm.processing ? 'Sending...' : 'Send Message' }}
+            </button>
+        </form>
+    </section>
 
     <!-- Footer -->
     <footer class="footer">

@@ -4,9 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;
+use Inertia\Inertia;
 
 class ContactController extends Controller
 {
+    public function index()
+    {
+        return Inertia::render('ContactMessages/Index', [
+            'messages' => ContactMessage::latest()->get(),
+        ]);
+    }
+
+    public function destroy(string $id)
+    {
+        $contactMessage = ContactMessage::findOrFail($id);
+        $contactMessage->delete();
+
+        return redirect()->route('contact-messages.index');
+    }
+
     public function store(Request $request)
     {
         $validated = $request->validate([

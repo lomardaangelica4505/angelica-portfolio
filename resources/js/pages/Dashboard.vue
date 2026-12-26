@@ -24,12 +24,21 @@ defineOptions({
         <div class="flex items-center justify-between">
             <h1 class="text-2xl font-bold">Dashboard</h1>
 
-            <Link
-                href="/projects"
-                class="rounded-lg bg-purple-700 px-5 py-2 text-white hover:bg-purple-800"
-            >
-                Manage Projects
-            </Link>
+            <div class="flex gap-3">
+                <Link
+                    href="/projects"
+                    class="rounded-lg bg-purple-700 px-5 py-2 text-white hover:bg-purple-800"
+                >
+                    Manage Projects
+                </Link>
+
+                <Link
+                    href="/contact-messages"
+                    class="rounded-lg bg-purple-700 px-5 py-2 text-white hover:bg-purple-800"
+                >
+                    Contact Messages
+                </Link>
+            </div>
         </div>
 
         <div class="grid auto-rows-min gap-4 md:grid-cols-3">

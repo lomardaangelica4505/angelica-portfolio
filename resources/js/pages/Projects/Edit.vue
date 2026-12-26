@@ -1,3 +1,4 @@
+
 <script setup lang="ts">
 import { Head, Link, useForm } from '@inertiajs/vue3';
 
@@ -25,6 +26,14 @@ const form = useForm({
 function submit() {
     form.put(`/projects/${props.project.id}`);
 }
+
+const inputClasses = {
+    outer: 'mb-4',
+    label: 'mb-2 block font-medium text-gray-800',
+    input: 'w-full rounded-lg border border-gray-300 px-4 py-3',
+    messages: 'mt-1 text-sm text-red-600',
+    message: 'text-red-600',
+};
 </script>
 
 <template>
@@ -40,63 +49,65 @@ function submit() {
                 Update your project information.
             </p>
 
-            <form
-                @submit.prevent="submit"
-                class="space-y-5 rounded-lg border border-purple-200 bg-white p-8"
+            <FormKit
+                type="form"
+                :actions="false"
+                @submit="submit"
+                :classes="{
+                    form: 'space-y-5 rounded-lg border border-purple-200 bg-white p-8'
+                }"
             >
-                <div>
-                    <label class="mb-2 block font-medium">Project Title</label>
-                    <input
-                        v-model="form.title"
-                        type="text"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3"
-                    />
-                    <p v-if="form.errors.title" class="mt-1 text-sm text-red-600">
-                        {{ form.errors.title }}
-                    </p>
-                </div>
+                <FormKit
+                    type="text"
+                    name="title"
+                    label="Project Title"
+                    v-model="form.title"
+                    validation="required"
+                    :classes="inputClasses"
+                />
+                <p v-if="form.errors.title" class="mb-4 text-sm text-red-600">
+                    {{ form.errors.title }}
+                </p>
 
-                <div>
-                    <label class="mb-2 block font-medium">Description</label>
-                    <textarea
-                        v-model="form.description"
-                        rows="4"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3"
-                    ></textarea>
-                    <p v-if="form.errors.description" class="mt-1 text-sm text-red-600">
-                        {{ form.errors.description }}
-                    </p>
-                </div>
+                <FormKit
+                    type="textarea"
+                    name="description"
+                    label="Description"
+                    v-model="form.description"
+                    validation="required"
+                    :classes="inputClasses"
+                    :input-props="{ rows: 4 }"
+                />
+                <p v-if="form.errors.description" class="mb-4 text-sm text-red-600">
+                    {{ form.errors.description }}
+                </p>
 
-                <div>
-                    <label class="mb-2 block font-medium">Technologies Used</label>
-                    <input
-                        v-model="form.technologies"
-                        type="text"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3"
-                    />
-                </div>
+                <FormKit
+                    type="text"
+                    name="technologies"
+                    label="Technologies Used"
+                    v-model="form.technologies"
+                    :classes="inputClasses"
+                />
 
-                <div>
-                    <label class="mb-2 block font-medium">Image Path or URL</label>
-                    <input
-                        v-model="form.image"
-                        type="text"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3"
-                    />
-                </div>
+                <FormKit
+                    type="text"
+                    name="image"
+                    label="Image Path or URL"
+                    v-model="form.image"
+                    :classes="inputClasses"
+                />
 
-                <div>
-                    <label class="mb-2 block font-medium">Project Link</label>
-                    <input
-                        v-model="form.project_url"
-                        type="url"
-                        class="w-full rounded-lg border border-gray-300 px-4 py-3"
-                    />
-                    <p v-if="form.errors.project_url" class="mt-1 text-sm text-red-600">
-                        {{ form.errors.project_url }}
-                    </p>
-                </div>
+                <FormKit
+                    type="url"
+                    name="project_url"
+                    label="Project Link"
+                    v-model="form.project_url"
+                    :classes="inputClasses"
+                />
+                <p v-if="form.errors.project_url" class="mb-4 text-sm text-red-600">
+                    {{ form.errors.project_url }}
+                </p>
 
                 <div class="flex items-center gap-4 pt-3">
                     <button
@@ -111,7 +122,7 @@ function submit() {
                         Cancel
                     </Link>
                 </div>
-            </form>
+            </FormKit>
         </div>
     </div>
 </template>

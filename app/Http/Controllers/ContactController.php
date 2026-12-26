@@ -15,6 +15,17 @@ class ContactController extends Controller
         ]);
     }
 
+    public function markAsRead(string $id)
+    {
+        $contactMessage = ContactMessage::findOrFail($id);
+
+        $contactMessage->update([
+            'is_read' => true,
+        ]);
+
+        return redirect()->route('contact-messages.index');
+    }
+
     public function destroy(string $id)
     {
         $contactMessage = ContactMessage::findOrFail($id);

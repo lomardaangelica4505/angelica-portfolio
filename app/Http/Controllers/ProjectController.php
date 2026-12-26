@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreProjectRequest;
+use App\Http\Requests\UpdateProjectRequest;
 use App\Models\Project;
-use Illuminate\Http\Request;
 use Inertia\Inertia;
 
 class ProjectController extends Controller
@@ -12,10 +13,10 @@ class ProjectController extends Controller
     public function portfolio()
     {
         return Inertia::render('Welcome', [
-        'projects' => Project::latest()->get(),
+            'projects' => Project::latest()->get(),
         ]);
     }
-    
+
     // Display all projects
     public function index()
     {
@@ -31,15 +32,9 @@ class ProjectController extends Controller
     }
 
     // Save a new project
-    public function store(Request $request)
+    public function store(StoreProjectRequest $request)
     {
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required|string',
-            'technologies' => 'nullable|string|max:255',
-            'image' => 'nullable|string|max:255',
-            'project_url' => 'nullable|url|max:255',
-        ]);
+        $validated = $request->validated();
 
         Project::create($validated);
 
@@ -63,17 +58,11 @@ class ProjectController extends Controller
     }
 
     // Update a project
-    public function update(Request $request, string $id)
+    public function update(UpdateProjectRequest $request, string $id)
     {
         $project = Project::findOrFail($id);
 
-        $validated = $request->validate([
-            'title' => 'required|string|max:255',
-            'description' => 'required|string',
-            'technologies' => 'nullable|string|max:255',
-            'image' => 'nullable|string|max:255',
-            'project_url' => 'nullable|url|max:255',
-        ]);
+        $validated = $request->validated();
 
         $project->update($validated);
 

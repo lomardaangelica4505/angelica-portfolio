@@ -1,4 +1,3 @@
-
 <script setup lang="ts">
 import { Head, Link, router } from '@inertiajs/vue3';
 
@@ -8,12 +7,17 @@ interface ContactMessage {
     email: string;
     subject: string;
     message: string;
+    is_read: boolean;
     created_at: string;
 }
 
 defineProps<{
     messages: ContactMessage[];
 }>();
+
+function markAsRead(id: number) {
+    router.patch(`/contact-messages/${id}/read`);
+}
 
 function deleteMessage(id: number) {
     if (confirm('Are you sure you want to delete this message?')) {
@@ -67,16 +71,41 @@ function deleteMessage(id: number) {
                             </p>
                         </div>
 
-                        <span class="text-sm text-gray-400">
-                            {{ new Date(message.created_at).toLocaleString() }}
-                        </span>
+                        <div class="flex flex-col items-end gap-2">
+                            <span class="text-sm text-gray-400">
+                                {{ new Date(message.created_at).toLocaleString() }}
+                            </span>
+
+                            <span
+                                v-if="message.is_read"
+                                class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700"
+                            >
+                                Read
+                            </span>
+
+                            <span
+                                v-else
+                                class="rounded-full bg-yellow-100 px-3 py-1 text-xs font-medium text-yellow-700"
+                            >
+                                Unread
+                            </span>
+                        </div>
                     </div>
 
                     <p class="whitespace-pre-wrap text-gray-700">
                         {{ message.message }}
                     </p>
 
-                    <div class="mt-5 flex justify-end">
+                    <div class="mt-5 flex flex-wrap justify-end gap-3">
+                        <button
+                            v-if="!message.is_read"
+                            type="button"
+                            @click="markAsRead(message.id)"
+                            class="rounded-lg bg-[#6a0dad] px-4 py-2 text-sm text-white hover:bg-purple-800"
+                        >
+                            Mark as Read
+                        </button>
+
                         <button
                             type="button"
                             @click="deleteMessage(message.id)"
